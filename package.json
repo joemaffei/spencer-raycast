@@ -1,0 +1,42 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "spencer-workspaces",
+  "type": "module",
+  "title": "Spencer",
+  "description": "Restore saved Spencer workspaces and create Raycast commands for workspace hotkeys.",
+  "icon": "spencer.png",
+  "author": "joemaffei",
+  "categories": ["System"],
+  "platforms": ["macOS"],
+  "preferences": [
+    {
+      "name": "shortcutDirectory",
+      "type": "directory",
+      "title": "Shortcut Commands Folder",
+      "description": "Folder for workspace Script Commands. Defaults to script-commands in ~/sandboxes/spencer-raycast.",
+      "required": false
+    }
+  ],
+  "commands": [
+    {
+      "name": "restore-spencer-workspace",
+      "title": "Restore Workspace",
+      "description": "Search your saved Spencer workspaces and restore the selected one.",
+      "mode": "view"
+    }
+  ],
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "typecheck": "tsc --noEmit",
+    "sync-shortcuts": "node --experimental-strip-types scripts/sync-shortcuts.ts"
+  },
+  "dependencies": {
+    "@raycast/api": "2.18.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.9.0"
+  }
+}
