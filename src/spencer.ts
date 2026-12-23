@@ -1,12 +1,10 @@
 import { execFile } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
-import { homedir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 
 const exec = promisify(execFile);
-export const defaultShortcutDirectory = join(homedir(), "sandboxes", "spencer-raycast", "script-commands");
 
 async function runSpencer(helperPath: string, args: string[]) {
   try {
@@ -47,7 +45,12 @@ export async function createShortcutCommands(helperPath: string, directory: stri
   await writeCommandFile(directory, ".spencer-helper.sh", helper);
 
   for (const name of workspaceNames) {
-    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "workspace";
+    const slug =
+      name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")
+        .slice(0, 40) || "workspace";
     const id = createHash("sha256").update(name).digest("hex").slice(0, 16);
     const quotedName = "'" + name.replaceAll("'", "'\"'\"'") + "'";
     const command = [

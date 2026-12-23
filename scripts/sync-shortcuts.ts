@@ -2,7 +2,12 @@ import { fileURLToPath } from "node:url";
 import { createShortcutCommands, listWorkspaces } from "../src/spencer.ts";
 
 const helperPath = fileURLToPath(new URL("../assets/spencer.sh", import.meta.url));
-const directory = process.argv[2] ?? fileURLToPath(new URL("../script-commands", import.meta.url));
+const directory = process.argv[2];
+
+if (!directory) {
+  console.error("Usage: npm run sync-shortcuts -- /path/to/script-commands");
+  process.exit(2);
+}
 
 try {
   const names = await listWorkspaces(helperPath);

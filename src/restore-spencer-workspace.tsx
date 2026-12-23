@@ -14,7 +14,7 @@ import {
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { useEffect, useRef, useState } from "react";
-import { createShortcutCommands, defaultShortcutDirectory, listWorkspaces, restoreWorkspace } from "./spencer.ts";
+import { createShortcutCommands, listWorkspaces, restoreWorkspace } from "./spencer.ts";
 
 const helperPath = join(environment.assetsPath, "spencer.sh");
 
@@ -24,15 +24,23 @@ export default function Command() {
   const [workspaces, setWorkspaces] = useState<WorkspaceState>({});
   const [reload, setReload] = useState(0);
   const restoring = useRef(false);
-  const directory = getPreferenceValues<{ shortcutDirectory?: string }>().shortcutDirectory || defaultShortcutDirectory;
+  const directory =
+    getPreferenceValues<{ shortcutDirectory?: string }>().shortcutDirectory ||
+    join(environment.supportPath, "script-commands");
 
   useEffect(() => {
     let active = true;
     listWorkspaces(helperPath).then(
-      (names) => { if (active) setWorkspaces({ names }); },
-      (error: Error) => { if (active) setWorkspaces({ error: error.message }); },
+      (names) => {
+        if (active) setWorkspaces({ names });
+      },
+      (error: Error) => {
+        if (active) setWorkspaces({ error: error.message });
+      },
     );
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [reload]);
 
   function refresh() {
@@ -96,6 +104,7 @@ export default function Command() {
                   await showInFinder(directory);
                 }}
               />
+              <Action.CopyToClipboard title="Copy Hotkey Commands Folder Path" content={directory} />
               {refreshAction}
             </ActionPanel>
           }

@@ -6,14 +6,18 @@
   "description": "Restore saved Spencer workspaces and create Raycast commands for workspace hotkeys.",
   "icon": "spencer.png",
   "author": "joemaffei",
-  "categories": ["System"],
-  "platforms": ["macOS"],
+  "categories": [
+    "System"
+  ],
+  "platforms": [
+    "macOS"
+  ],
   "preferences": [
     {
       "name": "shortcutDirectory",
       "type": "directory",
       "title": "Shortcut Commands Folder",
-      "description": "Folder for workspace Script Commands. Defaults to script-commands in ~/sandboxes/spencer-raycast.",
+      "description": "Choose where to save Script Commands. The default is Spencer’s Raycast support folder.",
       "required": false
     }
   ],
@@ -29,14 +33,20 @@
     "build": "ray build -e dist",
     "dev": "ray develop",
     "typecheck": "tsc --noEmit",
-    "sync-shortcuts": "node --experimental-strip-types scripts/sync-shortcuts.ts"
+    "sync-shortcuts": "node --experimental-strip-types scripts/sync-shortcuts.ts",
+    "lint": "ray lint",
+    "publish": "ray publish"
   },
   "dependencies": {
     "@raycast/api": "2.18.1"
   },
   "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
     "typescript": "^5.9.0"
-  }
+  },
+  "license": "MIT"
 }
